@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>האזנה, Grandma Says</title>
+<style>
+:root{--g:#2F7A2E;--cream:#FBF4E3;--ink:#2A1A0E}
+*{box-sizing:border-box}
+body{margin:0;background:#EFE6CC;color:var(--ink);font-family:"Noto Serif Hebrew","Frank Ruhl Libre",Georgia,serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:var(--cream);border:3px double var(--g);border-radius:18px;max-width:440px;width:100%;padding:28px 24px;text-align:center}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:99px;padding:3px 14px;font-size:14px;margin-bottom:18px}
+.he{unicode-bidi:plaintext;font-size:clamp(28px,8vw,40px);font-weight:700;line-height:1.5;margin:0 0 14px}
+.yi{font-size:20px;margin:0 0 8px}
+.ro{font-size:16px;color:#5b4a38;margin:0 0 24px;direction:ltr;font-family:Georgia,serif;font-style:italic}
+button{font:inherit;font-size:20px;background:var(--g);color:#fff;border:0;border-radius:99px;padding:14px 34px;cursor:pointer}
+button:focus-visible{outline:3px solid #E8A92B;outline-offset:3px}
+.note{margin-top:18px;font-size:14px;color:#6b5b48}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin-top:16px}
+.list a{display:block;padding:10px 0;border:1px solid var(--g);border-radius:10px;color:var(--g);text-decoration:none}
+</style></head><body>
+<main class="card" id="app"></main>
+<script>
+const D=[{"id": "e01", "h": "Don't put all your eggs in one basket", "y": "אל תשים את כל הביצים בסל אחד", "r": ""}, {"id": "e02", "h": "Let sleeping dogs lie", "y": "תנו לכלבים ישנים לישון", "r": ""}, {"id": "e03", "h": "When the cat's away the mice will play", "y": "כשהחתול לא בבית, העכברים משחקים", "r": ""}, {"id": "e04", "h": "Don't throw out the baby with the bathwater", "y": "אל תזרוק את התינוק יחד עם מי האמבט", "r": ""}, {"id": "e05", "h": "You can't make a silk purse out of a sow's ear", "y": "אי אפשר לעשות ארנק משי מאוזן של חזירה", "r": ""}, {"id": "e06", "h": "Too many cooks spoil the broth", "y": "יותר מדי טבחים מקלקלים את המרק", "r": ""}, {"id": "e07", "h": "Don't cut off your nose to spite your face", "y": "אל תחתוך את האף שלך כדי להכעיס את הפנים", "r": ""}, {"id": "e08", "h": "Don't shut the barn door after the horse is gone", "y": "אל תסגור את דלת האורווה אחרי שהסוס כבר ברח", "r": ""}];
+const app=document.getElementById('app');
+let audio=null;
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function render(){
+  if(audio){audio.pause();audio=null}
+  const id=(location.hash||'').slice(1);
+  const c=D.find(x=>x.id===id);
+  if(!c){
+    app.innerHTML='<span class="tag">Grandma Says</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map(x=>'<a href="#'+x.id+'">'+x.id.slice(1)+'</a>').join('')+'</div>';
+    return;
+  }
+  app.innerHTML='<span class="tag">Grandma Says</span><p class="he" dir="ltr" lang="en">'+esc(c.h)+'</p><p class="yi" lang="he" dir="rtl">'+esc(c.y)+'</p><p class="ro">'+esc(c.r)+'</p><button id="b" type="button">שמעו את ההגייה</button><p class="note" id="n">הקראה ממוחשבת, לא הקלטה של דובר שפת אם.</p>';
+  const b=document.getElementById('b'),n=document.getElementById('n');
+  b.onclick=()=>{
+    try{
+      if(!audio){audio=new Audio('audio/'+c.id+'.mp3');audio.onerror=()=>{n.textContent='לא הצלחנו לנגן את ההקלטה.'}}
+      audio.currentTime=0;audio.play().catch(()=>{n.textContent='לא הצלחנו לנגן את ההקלטה.'});
+    }catch(e){n.textContent='לא הצלחנו לנגן את ההקלטה.'}
+  };
+}
+addEventListener('hashchange',render);render();
+</script></body></html>
