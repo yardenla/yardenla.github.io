@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grandma Says</title>
+<title>A Word to the Wise</title>
 <style>
 @font-face{font-family:FRAUN;src:url(fonts/fraunces-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 
@@ -31,10 +31,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   const c=D.find(x=>x.id===id);
   if(!c){
-    app.innerHTML='<span class="tag">Grandma Says</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map((x,i)=>'<a href="#'+x.id+'">'+(i+1)+'</a>').join('')+'</div>';
+    app.innerHTML='<span class="tag">A Word to the Wise</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map((x,i)=>'<a href="#'+x.id+'">'+(i+1)+'</a>').join('')+'</div>';
     return;
   }
-  app.innerHTML='<span class="tag">Grandma Says</span><p class="he" dir="ltr" lang="en">'+esc(c.h)+'</p>'+(SPEAK?'':'<p class="yi" lang="he" dir="rtl">'+esc(c.y)+'</p>')+(c.r?'<p class="ro" lang="he" dir="rtl">'+esc(c.r)+'</p>':'')+'<button id="b" type="button">שמעו את ההגייה</button><p class="note" id="n">הקראה ממוחשבת, לא הקלטה של דובר שפת אם.</p>';
+  app.innerHTML='<span class="tag">A Word to the Wise</span><p class="he" dir="ltr" lang="en">'+esc(c.h)+'</p>'+(SPEAK?'':'<p class="yi" lang="he" dir="rtl">'+esc(c.y)+'</p>')+(c.r?'<p class="ro" lang="he" dir="rtl">'+esc(c.r)+'</p>':'')+'<button id="b" type="button">שמעו את ההגייה</button><p class="note" id="n">הקראה ממוחשבת, לא הקלטה של דובר שפת אם.</p>';
   const b=document.getElementById('b'),n=document.getElementById('n');
   b.onclick=()=>{
     try{
