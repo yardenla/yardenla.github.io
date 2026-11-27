@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>הקראה ביידיש, חכמת סבתא</title>
+<title>הקראה ביידיש, יידישע מאמע</title>
 <style>
 :root{--g:#2F7A2E;--cream:#FBF4E3;--ink:#2A1A0E}
 *{box-sizing:border-box}
@@ -27,10 +27,10 @@ function render(){
   const id=(location.hash||'').slice(1);
   const c=D.find(x=>x.id===id);
   if(!c){
-    app.innerHTML='<span class="tag">חכמת סבתא</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map(x=>'<a href="#'+x.id+'">'+x.id.slice(1)+'</a>').join('')+'</div>';
+    app.innerHTML='<span class="tag">יידישע מאמע</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map(x=>'<a href="#'+x.id+'">'+x.id.slice(1)+'</a>').join('')+'</div>';
     return;
   }
-  app.innerHTML='<span class="tag">חכמת סבתא</span><p class="he">'+esc(c.h)+'</p><p class="yi" lang="yi">'+esc(c.y)+'</p><p class="ro">'+esc(c.r)+'</p><button id="b" type="button">שמעו את ההגייה</button><p class="note" id="n">הקראה ממוחשבת, לא הקלטה של דובר יידיש.</p>';
+  app.innerHTML='<span class="tag">יידישע מאמע</span><p class="he">'+esc(c.h)+'</p><p class="yi" lang="yi">'+esc(c.y)+'</p><p class="ro">'+esc(c.r)+'</p><button id="b" type="button">שמעו את ההגייה</button><p class="note" id="n">הקראה ממוחשבת, לא הקלטה של דובר יידיש.</p>';
   const b=document.getElementById('b'),n=document.getElementById('n');
   b.onclick=()=>{
     try{
