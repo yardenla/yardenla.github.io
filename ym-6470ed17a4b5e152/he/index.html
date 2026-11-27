@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פתגם וחצי</title>
+<style>
+@font-face{font-family:SECU;src:url(fonts/secular-one-hebrew-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+
+:root{--m:#0038B8;--d:#0A2A74}
+*{box-sizing:border-box}
+body{margin:0;background:#E3EDFF;color:var(--d);font-family:'Rubik',Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#FFFFFF;border:3px solid var(--m);outline:2px solid var(--d);outline-offset:-9px;border-radius:20px;max-width:440px;width:100%;padding:30px 26px;text-align:center}
+.tag{display:inline-block;background:var(--m);color:#fff;border-radius:99px;padding:4px 16px;font:400 15px 'SECU','Rubik',Arial,sans-serif;margin-bottom:20px}
+.he{font:400 clamp(28px,8vw,40px)/1.3 'SECU','Rubik',Arial,sans-serif;color:var(--d);margin:0 0 16px;unicode-bidi:plaintext}
+.yi{font-size:19px;font-weight:600;margin:0 0 8px}
+.ro{font-size:16px;color:var(--m);margin:0 0 24px;font-weight:500}
+button{font:600 20px Rubik,Arial,sans-serif;background:var(--m);color:#fff;border:0;border-radius:99px;padding:14px 38px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--d);outline-offset:3px}
+.note{margin-top:18px;font-size:14px;color:var(--d);opacity:.75}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin-top:16px}
+.list a{display:block;padding:10px 0;border:2px solid var(--m);border-radius:10px;color:var(--m);text-decoration:none;font-weight:600}
+</style></head><body>
+<main class="card" id="app"></main>
+<script>
+const D=[{"id": "h01", "h": "לא מדבשך ולא מעוקצך", "y": "לא רוצים לקבל לא את הטוב שבדבר ולא את הרע שבו, ומעדיפים להישאר בצד.", "r": ""}, {"id": "h02", "h": "יצא המרצע מן השק", "y": "דבר שניסו להסתיר נחשף בסוף.", "r": ""}, {"id": "h03", "h": "אין פוצה פה ומצפצף", "y": "אף אחד לא מעז להגיד מילה או להתנגד.", "r": ""}, {"id": "h04", "h": "טמן ידו בצלחת", "y": "אדם עצלן שלא מזיז אצבע ויושב בחיבוק ידיים.", "r": ""}, {"id": "h05", "h": "הפח נשבר ואנחנו נמלטנו", "y": "המלכודת נשברה והצלחנו להימלט, כלומר הצרה חלפה.", "r": ""}, {"id": "h06", "h": "קול עלה נדף", "y": "פחד גדול כל כך, שאפילו רשרוש של עלה מבהיל.", "r": ""}, {"id": "h07", "h": "הפך קערה על פיה", "y": "שינה דבר מהיסוד והפך אותו.", "r": ""}, {"id": "h08", "h": "נחבא אל הכלים", "y": "אדם צנוע שמעדיף להסתתר ולא להיות במרכז.", "r": ""}];
+const SPEAK=true;
+const app=document.getElementById('app');
+let audio=null;
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function render(){
+  if(audio){audio.pause();audio=null}
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const id=(location.hash||'').slice(1);
+  const c=D.find(x=>x.id===id);
+  if(!c){
+    app.innerHTML='<span class="tag">פתגם וחצי</span><p class="he" style="font-size:26px">בחרו קלף</p><div class="list">'+D.map((x,i)=>'<a href="#'+x.id+'">'+(i+1)+'</a>').join('')+'</div>';
+    return;
+  }
+  app.innerHTML='<span class="tag">פתגם וחצי</span><p class="he" dir="rtl" lang="he">'+esc(c.h)+'</p>'+(SPEAK?'':'<p class="yi" lang="he" dir="rtl">'+esc(c.y)+'</p>')+(c.r?'<p class="ro" lang="he" dir="rtl">'+esc(c.r)+'</p>':'')+'<button id="b" type="button">הקראה</button><p class="note" id="n">הקריאה מגיעה מהקול העברי שבטלפון שלכם, אז היא תשתנה ממכשיר למכשיר.</p>';
+  const b=document.getElementById('b'),n=document.getElementById('n');
+  b.onclick=()=>{
+    try{
+      if(SPEAK){
+        if(!window.speechSynthesis){n.textContent='הדפדפן הזה לא יודע להקריא.';return}
+        speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(c.h);u.lang='he-IL';u.rate=0.85;
+        const v=speechSynthesis.getVoices().find(v=>/^he/i.test(v.lang));if(v)u.voice=v;else n.textContent='לא נמצא קול עברי במכשיר. אפשר להוסיף אותו בהגדרות הקול של הטלפון.';
+        speechSynthesis.speak(u);
+      }else{
+        if(!audio){audio=new Audio('audio/'+c.id+'.mp3');audio.onerror=()=>{n.textContent='לא הצלחנו לנגן את ההקלטה.'}}
+        audio.currentTime=0;audio.play().catch(()=>{n.textContent='לא הצלחנו לנגן את ההקלטה.'});
+      }
+    }catch(e){n.textContent='לא הצלחנו לנגן.'}
+  };
+}
+addEventListener('hashchange',render);if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};render();
+</script></body></html>
